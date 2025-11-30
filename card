@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To My Love</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-pink': '#FFB6C1', // Light Pink
+                        'secondary-red': '#FA8072', // Salmon
+                        'background-soft': '#FFF0F5', // Lavender Blush
+                        'text-dark': '#4A5568', // Slate Gray
+                        'button-green': '#65a30d', // Lime Green for Deposit
+                        'button-red': '#dc2626',   // Red for Withdraw
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        cursive: ['Pacifico', 'cursive'], // A cute, romantic font (if available, otherwise falls back)
+                    },
+                    boxShadow: {
+                        'soft-pink': '0 10px 15px -3px rgba(255, 182, 193, 0.5), 0 4px 6px -2px rgba(255, 182, 193, 0.25)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom font import for a romantic feel */
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+
+        body {
+            background-color: #FFF0F5;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffcfd8' fill-opacity='0.4' fill-rule='evenodd'%3E%3Cpath d='M0 40h20L0 20M40 0v20L20 0z'/%3E%3C/g%3E%3C/svg%3E");
+        }
+        .card {
+            box-shadow: 0 20px 25px -5px rgba(250, 128, 114, 0.3), 0 10px 10px -5px rgba(250, 128, 114, 0.04);
+            transition: transform 0.3s ease-in-out;
+        }
+        .card:hover {
+            transform: scale(1.02);
+        }
+        .action-button {
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px; /* Fully rounded */
+            font-weight: 700; /* Bold */
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+            transition: all 0.2s ease-in-out;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .action-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .keypad-key {
+            @apply p-4 rounded-xl text-2xl font-bold bg-background-soft hover:bg-primary-pink/50 transition-colors shadow-soft-pink;
+        }
+
+        /* --- Sparkle/Cuddle Animation CSS --- */
+
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0;
+            user-select: none;
+        }
+
+        /* Sparkle (Withdraw Happiness) */
+        @keyframes sparkle-fall {
+            0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+            100% { transform: translate(var(--x-end), var(--y-end)) rotate(720deg); opacity: 0; }
+        }
+        .sparkle {
+            background-color: white;
+            border-radius: 50%;
+            width: 8px;
+            height: 8px;
+            box-shadow: 0 0 4px #FFB6C1, 0 0 8px #FA8072;
+            animation: sparkle-fall 1.5s ease-out forwards;
+        }
+
+        /* Cuddle/Heart (Deposit Sadness) */
+        @keyframes heart-float {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-100px) scale(0.5); opacity: 0; }
+        }
+        .cuddle-heart {
+            color: #FA8072;
+            font-size: 24px;
+            animation: heart-float 2s ease-out forwards;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="mainContainer" class="p-4 md:p-8 w-full max-w-xl relative">
+        <div class="card bg-white rounded-3xl p-8 md:p-10 border-4 border-primary-pink/50 backdrop-blur-sm">
+
+            <div class="text-center mb-6">
+                <div class="text-5xl md:text-6xl text-secondary-red font-cursive mb-2">
+                    My Dearest Love
+                </div>
+                <div class="text-xl text-primary-pink font-sans font-semibold tracking-wider">
+                    A gift from the heart.
+                </div>
+            </div>
+
+            <div class="space-y-6 text-center text-text-dark">
+                <div class="text-2xl font-bold text-secondary-red border-b border-primary-pink/30 pb-2">
+                    Love Balance: <span id="loveBalance" class="text-3xl">&infin;</span>
+                </div>
+
+                <svg class="mx-auto w-12 h-12 text-secondary-red animate-pulse" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+
+                <p class="text-lg leading-relaxed italic border-l-4 border-primary-pink pl-4 mx-auto max-w-md">
+                    "Every moment spent with you is a moment cherished forever. This card, and everything it stands for, is just a small reminder of my infinite love for you."
+                </p>
+
+                <p class="text-sm pt-4 font-semibold text-text-dark/70">
+                    — Bubu
+                </p>
+
+                <div class="flex justify-center space-x-4 mt-8">
+                    <button class="action-button bg-button-red hover:bg-red-700 shadow-xl" onclick="openTransactionModal('deposit')">
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z" clip-rule="evenodd"></path></svg>
+                        Deposit Sadness
+                    </button>
+                    <button class="action-button bg-button-green hover:bg-lime-700 shadow-xl" onclick="openTransactionModal('withdraw')">
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM7 9a1 1 0 000 2h6a1 1 0 100-2H7z" clip-rule="evenodd"></path></svg>
+                        Withdraw Happiness
+                    </button>
+                </div>
+            </div>
+
+            <div class="mt-8 pt-4 border-t border-primary-pink/30 text-center">
+                <p class="text-sm text-text-dark/60">
+                    Scan this code anytime you need a little reminder.
+                </p>
+            </div>
+        </div>
+        
+        <div class="text-center mt-4 text-xs text-text-dark/50">
+            Designed with love for Bubu.
+        </div>
+    </div>
+
+    <div id="feedbackBox" class="fixed top-5 right-5 z-50 p-4 rounded-lg bg-secondary-red text-white shadow-lg transition-all duration-500 transform opacity-0 scale-95">
+        <p id="feedbackMessage" class="font-semibold"></p>
+    </div>
+
+    <div id="transactionModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden z-40">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-sm p-6 transform transition-all duration-300">
+            
+            <h2 id="modalTitle" class="text-2xl font-bold text-secondary-red mb-2 text-center">Transaction Title</h2>
+            <p id="balanceText" class="text-sm text-text-dark/70 mb-4 text-center">Enter amount:</p>
+
+            <div id="inputDisplay" class="bg-background-soft border-2 border-primary-pink/50 p-4 rounded-xl text-4xl font-mono text-text-dark text-right mb-4 overflow-hidden">
+                0
+            </div>
+
+            <div class="grid grid-cols-3 gap-3">
+                <button class="keypad-key" data-key="1">1</button>
+                <button class="keypad-key" data-key="2">2</button>
+                <button class="keypad-key" data-key="3">3</button>
+                
+                <button class="keypad-key" data-key="4">4</button>
+                <button class="keypad-key" data-key="5">5</button>
+                <button class="keypad-key" data-key="6">6</button>
+
+                <button class="keypad-key" data-key="7">7</button>
+                <button class="keypad-key" data-key="8">8</button>
+                <button class="keypad-key" data-key="9">9</button>
+                
+                <button class="keypad-key bg-secondary-red/50 hover:bg-secondary-red/70 text-white" data-key="C">C</button>
+                <button class="keypad-key" data-key="0">0</button>
+                <button class="keypad-key" data-key="<">
+                    <svg class="w-6 h-6 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 19l-7-7 7-7m5 14l-7-7 7-7"></path></svg>
+                </button>
+            </div>
+
+            <div class="mt-6 flex justify-between space-x-3">
+                <button class="w-1/2 py-3 bg-gray-300 text-text-dark font-semibold rounded-full transition-colors hover:bg-gray-400" onclick="closeModal()">
+                    Cancel
+                </button>
+                <button class="w-1/2 py-3 bg-primary-pink text-white font-semibold rounded-full transition-colors hover:bg-secondary-red" onclick="confirmTransaction()">
+                    Confirm
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // The love balance is kept as a numerical placeholder in JS, but always displayed as infinity on the UI.
+        let currentTransactionType = ''; // 'deposit' or 'withdraw'
+        let currentAmountInput = '';
+
+        // DOM references
+        const mainContainer = document.getElementById('mainContainer');
+        const loveBalanceDisplay = document.getElementById('loveBalance');
+        const modal = document.getElementById('transactionModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const inputDisplay = document.getElementById('inputDisplay');
+        const balanceText = document.getElementById('balanceText');
+        const feedbackBox = document.getElementById('feedbackBox');
+        const feedbackMessage = document.getElementById('feedbackMessage');
+
+        // --- Core Functions ---
+
+        // Since the balance is infinity, this function just ensures the infinity symbol is displayed correctly
+        function updateUI() {
+            loveBalanceDisplay.innerHTML = '&infin;';
+        }
+
+        function openTransactionModal(type) {
+            currentTransactionType = type;
+            currentAmountInput = '';
+            
+            // Set titles and prompts based on the new reversed logic
+            if (type === 'deposit') { // Now DEPOSIT SADNESS
+                modalTitle.textContent = 'Deposit Sadness Amount';
+                balanceText.textContent = 'How much sadness do you want to deposit for comfort?';
+            } else { // Now WITHDRAW HAPPINESS
+                modalTitle.textContent = 'Withdraw Happiness Amount';
+                balanceText.textContent = 'How much happiness are you withdrawing?';
+            }
+
+            inputDisplay.textContent = '0';
+            modal.classList.remove('hidden');
+        }
+
+        function updateInput(key) {
+            if (key === 'C') {
+                currentAmountInput = '';
+            } else if (key === '<') {
+                currentAmountInput = currentAmountInput.slice(0, -1);
+            } else if (!isNaN(parseInt(key))) {
+                if (currentAmountInput === '0') currentAmountInput = '';
+                currentAmountInput += key;
+            }
+
+            // Simple input validation/limiting
+            if (currentAmountInput.length > 9) {
+                currentAmountInput = currentAmountInput.substring(0, 9);
+            }
+            
+            inputDisplay.textContent = currentAmountInput || '0';
+        }
+
+        function confirmTransaction() {
+            const amount = parseFloat(currentAmountInput);
+            if (isNaN(amount) || amount <= 0) {
+                showFeedback('Please enter a valid amount!', 'error');
+                return;
+            }
+            
+            let message = '';
+            const amountFormatted = new Intl.NumberFormat().format(amount);
+
+            if (currentTransactionType === 'deposit') { // DEPOSIT SADNESS -> CUDDLES (Hearts)
+                message = `Its okay babu i am here with you! You deposited ${amountFormatted} units of Sadness. Take this hug! 💖`;
+                createCuddles();
+            } else { // WITHDRAW HAPPINESS -> SPARKLES
+                message = `CONGRATS! You withdrew ${amountFormatted} units of Happiness! Go spread the sparkle! ✨`;
+                createSparkles();
+            }
+
+            updateUI();
+            closeModal();
+            showFeedback(message, 'success');
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+        }
+
+        // --- Feedback Mechanism ---
+
+        function showFeedback(message, type) {
+            feedbackMessage.textContent = message;
+            
+            // Set colors based on type
+            if (type === 'success') {
+                feedbackBox.classList.remove('bg-secondary-red', 'bg-button-red');
+                feedbackBox.classList.add('bg-button-green');
+            } else {
+                feedbackBox.classList.remove('bg-button-green');
+                feedbackBox.classList.add('bg-button-red');
+            }
+
+            // Show animation
+            feedbackBox.classList.remove('opacity-0', 'scale-95');
+            feedbackBox.classList.add('opacity-100', 'scale-100');
+            
+            // Hide animation after 4 seconds
+            setTimeout(() => {
+                feedbackBox.classList.remove('opacity-100', 'scale-100');
+                feedbackBox.classList.add('opacity-0', 'scale-95');
+            }, 4000);
+        }
+
+        // --- Animation Functions ---
+
+        function createParticle(className, content) {
+            const particle = document.createElement('div');
+            particle.className = `particle ${className}`;
+            particle.innerHTML = content || '';
+            
+            // Start position is near the center of the main card
+            const startX = mainContainer.offsetLeft + mainContainer.offsetWidth / 2;
+            const startY = mainContainer.offsetTop + mainContainer.offsetHeight / 2;
+
+            particle.style.left = `${startX + (Math.random() - 0.5) * 50}px`;
+            particle.style.top = `${startY + (Math.random() - 0.5) * 50}px`;
+
+            // Randomize animation end points for scattering effect
+            const endX = (Math.random() * 200 - 100) + 'px';
+            const endY = (Math.random() * 200 - 100) + 'px';
+
+            particle.style.setProperty('--x-end', endX);
+            particle.style.setProperty('--y-end', endY);
+
+            document.body.appendChild(particle);
+
+            // Clean up the particle after animation finishes
+            setTimeout(() => {
+                particle.remove();
+            }, 2000);
+        }
+
+        function createSparkles() {
+            // Generate about 20 sparkles (Happiness being withdrawn)
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    createParticle('sparkle', '');
+                }, Math.random() * 300); // Stagger generation for a better burst effect
+            }
+        }
+
+        function createCuddles() {
+            // Generate about 15 floating hearts (cuddles for deposited Sadness)
+            const hearts = ['💖', '💕', '✨', '🥰'];
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const icon = hearts[Math.floor(Math.random() * hearts.length)];
+                    createParticle('cuddle-heart', icon);
+                }, Math.random() * 400); 
+            }
+        }
+
+
+        // --- Initialization ---
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateUI();
+            // Setup number pad buttons using event delegation
+            document.querySelectorAll('.keypad-key').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const key = e.target.dataset.key || e.target.textContent.trim();
+                    updateInput(key);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
